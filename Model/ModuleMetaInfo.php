@@ -50,7 +50,7 @@ class ModuleMetaInfo
             $composerFile = $moduleDir . '/composer.json';
             $fileData = $this->fileSystem->fileGetContents($composerFile);
             $this->moduleMeta[$moduleCode] = $this->serializer->unserialize($fileData);
-        } catch (FileSystemException $e) {
+        } catch (FileSystemException | \InvalidArgumentException $e) {
             $this->moduleMeta[$moduleCode] = '';
         }
 
